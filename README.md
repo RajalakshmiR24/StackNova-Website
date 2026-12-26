@@ -10,7 +10,7 @@
 
   <p>
     <a href="https://stacknova.live"><strong>Website</strong></a> ·
-    <a href="https://www.instagram.com/stacknova.tech/"><strong>Instagram (@stacknova.live)</strong></a>
+    <a href="https://www.instagram.com/stacknova.live/"><strong>Instagram (@stacknova.live)</strong></a>
   </p>
 
   <p>
