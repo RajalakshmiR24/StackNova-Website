@@ -86,8 +86,8 @@ This repository contains the official marketing and portfolio website, structure
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/<your-username>/<your-repo-name>.git
-   cd <your-repo-name>
+   git clone https://github.com/RajalakshmiR24/StackNova-Website.git
+   cd StackNova-Website
    ```
 
 2. **Install dependencies:**
