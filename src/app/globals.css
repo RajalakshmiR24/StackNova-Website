@@ -1,0 +1,412 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================
+   StackNova Brand Tokens — derived from logo
+   Light Mode default on :root, Dark Mode on .dark
+   ============================================ */
+:root {
+  color-scheme: light;
+  --bg-page: #faf9fd;
+  --bg-section-alt: #f3f1fa;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f0eef8;
+  --bg-elevated: #ffffff;
+  --bg-input: #f8f7fc;
+  --bg-glass: rgba(255, 255, 255, 0.78);
+  --bg-glass-strong: rgba(255, 255, 255, 0.94);
+  --bg-header: rgba(250, 249, 253, 0.86);
+  --bg-footer: #f1eff8;
+  --fg-primary: #0b1033;
+  --fg-secondary: #434a6b;
+  --fg-muted: #666e8f;
+  --border-subtle: rgba(11, 16, 51, 0.09);
+  --border-strong: rgba(11, 16, 51, 0.16);
+  --accent-purple: #7c2ae8;
+  --accent-purple-soft: #6420c4;
+  --accent-blue: #345cff;
+  --accent-gold: #c97a14;
+  --accent-gold-bright: #e89b2d;
+  --grid-line: rgba(11, 16, 51, 0.048);
+  --shadow-card: 0 18px 42px -22px rgba(11, 16, 51, 0.16);
+  --shadow-card-hover: 0 24px 56px -22px rgba(124, 42, 232, 0.24);
+  --pill-bg: rgba(11, 16, 51, 0.045);
+  --pill-active-bg: rgba(124, 42, 232, 0.11);
+  --badge-gold-bg: rgba(232, 155, 45, 0.12);
+  --badge-gold-border: rgba(201, 122, 20, 0.32);
+  --badge-gold-text: #9d5d09;
+  --scrollbar-track: #f3f1fa;
+  --scrollbar-thumb: #c8c4dc;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg-page: #070a18;
+  --bg-section-alt: #050814;
+  --bg-surface: #0e1328;
+  --bg-surface-muted: #0a0e1f;
+  --bg-elevated: #151d3a;
+  --bg-input: rgba(7, 10, 24, 0.85);
+  --bg-glass: rgba(14, 19, 40, 0.66);
+  --bg-glass-strong: rgba(12, 17, 36, 0.88);
+  --bg-header: rgba(7, 10, 24, 0.82);
+  --bg-footer: #050712;
+  --fg-primary: #ffffff;
+  --fg-secondary: #a8aecc;
+  --fg-muted: #7a81a1;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --accent-purple: #9353ff;
+  --accent-purple-soft: #b692ff;
+  --accent-blue: #4f73ff;
+  --accent-gold: #f0b042;
+  --accent-gold-bright: #f7c96d;
+  --grid-line: rgba(255, 255, 255, 0.036);
+  --shadow-card: 0 20px 48px -24px rgba(0, 0, 0, 0.6);
+  --shadow-card-hover: 0 24px 60px -22px rgba(124, 42, 232, 0.42);
+  --pill-bg: rgba(255, 255, 255, 0.04);
+  --pill-active-bg: rgba(255, 255, 255, 0.09);
+  --badge-gold-bg: rgba(240, 176, 66, 0.1);
+  --badge-gold-border: rgba(240, 176, 66, 0.34);
+  --badge-gold-text: #f7c96d;
+  --scrollbar-track: #070a18;
+  --scrollbar-thumb: #242d52;
+}
+
+@theme inline {
+  --color-navy: var(--bg-page);
+  --color-navy-deep: var(--bg-section-alt);
+  --color-slate-dark: var(--bg-surface);
+  --color-slate-muted: var(--bg-surface-muted);
+  --color-slate-elevated: var(--bg-elevated);
+  --color-input-bg: var(--bg-input);
+  --color-header-bg: var(--bg-header);
+  --color-footer-bg: var(--bg-footer);
+  --color-line: var(--border-subtle);
+  --color-line-strong: var(--border-strong);
+  --color-purple-electric: var(--accent-purple);
+  --color-purple-soft: var(--accent-purple-soft);
+  --color-blue-royal: var(--accent-blue);
+  --color-gold: var(--accent-gold);
+  --color-gold-soft: var(--accent-gold-bright);
+  --color-fg: var(--fg-primary);
+  --color-text-primary: var(--fg-primary);
+  --color-text-secondary: var(--fg-secondary);
+  --color-text-muted: var(--fg-muted);
+  --font-space-grotesk: "Space Grotesk";
+  --font-plus-jakarta: "Plus Jakarta Sans";
+  --font-jetbrains-mono: "JetBrains Mono";
+  --font-display: var(--font-space-grotesk), "Space Grotesk", system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-page);
+  color: var(--fg-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--fg-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: rgba(124, 42, 232, 0.26);
+  color: var(--fg-primary);
+}
+
+/* Editorial logo-derived gradients */
+.text-gradient-brand {
+  background: linear-gradient(110deg, #0b1033 0%, #5b21b6 48%, #7c2ae8 76%, #345cff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-gradient-brand {
+  background: linear-gradient(110deg, #ffffff 0%, #cbb4ff 38%, #9353ff 70%, #5578ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-gold {
+  background: linear-gradient(110deg, #b8690c 0%, #e89b2d 55%, #c97a14 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.dark .text-gradient-gold {
+  background: linear-gradient(110deg, #fde29b 0%, #f0b042 52%, #e08d22 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Adaptive restrained glass panels */
+.glass-panel {
+  background: var(--bg-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+}
+
+.glass-panel-strong {
+  background: var(--bg-glass-strong);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-card);
+}
+
+/* Badge helper for warm amber-gold brand tags */
+.badge-gold {
+  background: var(--badge-gold-bg);
+  border: 1px solid var(--badge-gold-border);
+  color: var(--badge-gold-text);
+}
+
+/* Subtle architectural grid */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Gradient border beam tuned to logo violet + amber-gold + navy */
+.border-beam {
+  position: relative;
+}
+
+.border-beam::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(124, 42, 232, 0.48),
+    rgba(11, 16, 51, 0.08) 42%,
+    rgba(232, 155, 45, 0.36) 82%,
+    rgba(52, 92, 255, 0.42)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+}
+
+.dark .border-beam::before {
+  background: linear-gradient(
+    135deg,
+    rgba(147, 83, 255, 0.52),
+    rgba(255, 255, 255, 0.08) 40%,
+    rgba(240, 176, 66, 0.38) 84%,
+    rgba(79, 115, 255, 0.48)
+  );
+  opacity: 0.7;
+}
+
+.border-beam:hover::before {
+  opacity: 1;
+}
+
+/* Ambient float animations */
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -10px, 0); }
+}
+
+@keyframes floatSlowAlt {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, 8px, 0); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.36; transform: scale(1); }
+  50% { opacity: 0.56; transform: scale(1.06); }
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-float-slow-alt {
+  animation: floatSlowAlt 8.5s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 9s ease-in-out infinite;
+}
+
+/* Theme-aware scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-purple);
+}
+
+/* Accessibility focus ring */
+:focus-visible {
+  outline: 2px solid var(--accent-purple);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   StackNova Custom Cursor (fine pointers only)
+   ============================================ */
+@media (hover: hover) and (pointer: fine) {
+  html.has-nova-cursor,
+  html.has-nova-cursor a,
+  html.has-nova-cursor button,
+  html.has-nova-cursor [role="button"],
+  html.has-nova-cursor [role="tab"],
+  html.has-nova-cursor summary {
+    cursor: none !important;
+  }
+
+  /* Keep natural I-beam cursor inside form fields for usability */
+  html.has-nova-cursor input,
+  html.has-nova-cursor textarea,
+  html.has-nova-cursor select {
+    cursor: text !important;
+  }
+}
+
+.nova-cursor-glow {
+  background: radial-gradient(
+    circle,
+    rgba(124, 42, 232, 0.13) 0%,
+    rgba(232, 155, 45, 0.06) 38%,
+    transparent 70%
+  );
+  will-change: transform, opacity;
+}
+
+.dark .nova-cursor-glow {
+  background: radial-gradient(
+    circle,
+    rgba(147, 83, 255, 0.18) 0%,
+    rgba(240, 176, 66, 0.08) 40%,
+    transparent 72%
+  );
+}
+
+.nova-cursor-ring {
+  border: 1.5px solid rgba(124, 42, 232, 0.65);
+  background: rgba(124, 42, 232, 0.05);
+  box-shadow: 0 0 18px rgba(124, 42, 232, 0.18);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  will-change: transform, opacity;
+}
+
+.dark .nova-cursor-ring {
+  border-color: rgba(182, 146, 255, 0.72);
+  background: rgba(147, 83, 255, 0.08);
+  box-shadow: 0 0 22px rgba(147, 83, 255, 0.28);
+}
+
+.nova-cursor-ring[data-active="true"] {
+  border-color: rgba(201, 122, 20, 0.92);
+  background: rgba(232, 155, 45, 0.12);
+  box-shadow: 0 0 24px rgba(232, 155, 45, 0.34);
+}
+
+.dark .nova-cursor-ring[data-active="true"] {
+  border-color: rgba(247, 201, 109, 0.92);
+  background: rgba(240, 176, 66, 0.12);
+  box-shadow: 0 0 28px rgba(240, 176, 66, 0.38);
+}
+
+.nova-cursor-dot {
+  background: linear-gradient(135deg, #7c2ae8 0%, #e89b2d 100%);
+  box-shadow: 0 0 10px rgba(124, 42, 232, 0.48);
+  will-change: transform, opacity;
+}
+
+.dark .nova-cursor-dot {
+  background: linear-gradient(135deg, #b87dff 0%, #f7c96d 100%);
+  box-shadow: 0 0 14px rgba(247, 201, 109, 0.65);
+}
+
+/* ============================================
+   StackNova Background Rocket Flight Animation
+   ============================================ */
+@keyframes novaTwinkle {
+  0%, 100% {
+    opacity: 0.25;
+    transform: scale(0.85);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.25);
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scaleY(0.85);
+    transform-box: fill-box;
+    transform-origin: top center;
+  }
+  50% {
+    transform: scaleY(1.28);
+    transform-box: fill-box;
+    transform-origin: top center;
+  }
+}
+
+.animate-nova-twinkle {
+  animation: novaTwinkle 4.5s ease-in-out infinite;
+}
+
+.animate-nova-twinkle-delay {
+  animation: novaTwinkle 5.8s ease-in-out infinite 1.8s;
+}
+
+.animate-flame-flicker {
+  animation: flameFlicker 0.28s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nova-rocket-backdrop {
+    display: none;
+  }
+}
